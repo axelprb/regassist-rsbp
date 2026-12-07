@@ -1,0 +1,3073 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://its.ac.id/regassist/onto.owl"
+         xmlns="http://its.ac.id/regassist/onto.owl#"
+         xmlns:swrl="http://www.w3.org/2003/11/swrl#">
+
+<owl:Ontology rdf:about="http://its.ac.id/regassist/onto.owl"/>
+
+<owl:ObjectProperty rdf:about="#memiliki_prasyarat">
+  <rdfs:domain rdf:resource="#MataKuliah"/>
+  <rdfs:range rdf:resource="#MataKuliah"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#pemilik_rekaman">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Pengambilan"/>
+  <rdfs:range rdf:resource="#Mahasiswa"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#mata_kuliah_rekaman">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Pengambilan"/>
+  <rdfs:range rdf:resource="#MataKuliah"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#bernilai">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Pengambilan"/>
+  <rdfs:range rdf:resource="#NilaiHuruf"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#diajukan_oleh">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#PengajuanCuti"/>
+  <rdfs:range rdf:resource="#Mahasiswa"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#untuk_mahasiswa">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Keputusan"/>
+  <rdfs:range rdf:resource="#Mahasiswa"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#mata_kuliah_tujuan">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Keputusan"/>
+  <rdfs:range rdf:resource="#MataKuliah"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#item_prasyarat">
+  <rdfs:domain rdf:resource="#PeriksaPrasyarat"/>
+  <rdfs:range rdf:resource="#PeriksaItemPrasyarat"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#memakai_rekaman">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#PeriksaItemPrasyarat"/>
+  <rdfs:range rdf:resource="#Pengambilan"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#merujuk_evaluasi">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#PeriksaBerhentiStudi"/>
+  <rdfs:range rdf:resource="#PeriksaEvaluasiSarjana"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#dasar_hukum">
+  <rdfs:domain rdf:resource="#Keputusan"/>
+  <rdfs:range rdf:resource="#Pasal"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#kode">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#nama">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#status_katalog">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#jalur">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#label_pasal">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#ringkasan">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#aturan_terpicu">
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#sks">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#bobot_perseratus">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#semester_ambil">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#semester_tujuan">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#ips_terakhir_perseratus">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#ips_perseratus">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#semester_ditempuh">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#cuti_umum_terpakai">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#durasi">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#semester_evaluasi">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#sks_minimal_c">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#maks_sks">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#sisa_cuti">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#transkrip_lengkap">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#rekap_lengkap">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#dokumen_ada">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#tenggat_ok">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#bukti_belum_diambil">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Mahasiswa">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#MataKuliah">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#NilaiHuruf">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Pengambilan">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#PengajuanCuti">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Pasal">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Keputusan">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Memenuhi">
+  <rdfs:subClassOf rdf:resource="#Keputusan"/>
+</owl:Class>
+
+<owl:Class rdf:about="#TidakMemenuhi">
+  <rdfs:subClassOf rdf:resource="#Keputusan"/>
+</owl:Class>
+
+<owl:Class rdf:about="#DataBelumTersedia">
+  <rdfs:subClassOf rdf:resource="#Keputusan"/>
+</owl:Class>
+
+<owl:Class rdf:about="#PeriksaBeban">
+  <rdfs:subClassOf rdf:resource="#Keputusan"/>
+</owl:Class>
+
+<owl:Class rdf:about="#PeriksaPrasyarat">
+  <rdfs:subClassOf rdf:resource="#Keputusan"/>
+</owl:Class>
+
+<owl:Class rdf:about="#PeriksaItemPrasyarat">
+  <rdfs:subClassOf rdf:resource="#Keputusan"/>
+</owl:Class>
+
+<owl:Class rdf:about="#PeriksaCutiUmum">
+  <rdfs:subClassOf rdf:resource="#Keputusan"/>
+</owl:Class>
+
+<owl:Class rdf:about="#PeriksaCutiKhusus">
+  <rdfs:subClassOf rdf:resource="#Keputusan"/>
+</owl:Class>
+
+<owl:Class rdf:about="#PeriksaEvaluasiSarjana">
+  <rdfs:subClassOf rdf:resource="#Keputusan"/>
+</owl:Class>
+
+<owl:Class rdf:about="#PeriksaBerhentiStudi">
+  <rdfs:subClassOf rdf:resource="#Keputusan"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#Nilai_A">
+  <rdf:type rdf:resource="#NilaiHuruf"/>
+  <bobot_perseratus rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">400</bobot_perseratus>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Nilai_AB">
+  <rdf:type rdf:resource="#NilaiHuruf"/>
+  <bobot_perseratus rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">350</bobot_perseratus>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Nilai_B">
+  <rdf:type rdf:resource="#NilaiHuruf"/>
+  <bobot_perseratus rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">300</bobot_perseratus>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Nilai_BC">
+  <rdf:type rdf:resource="#NilaiHuruf"/>
+  <bobot_perseratus rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">250</bobot_perseratus>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Nilai_C">
+  <rdf:type rdf:resource="#NilaiHuruf"/>
+  <bobot_perseratus rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">200</bobot_perseratus>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Nilai_D">
+  <rdf:type rdf:resource="#NilaiHuruf"/>
+  <bobot_perseratus rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</bobot_perseratus>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Nilai_E">
+  <rdf:type rdf:resource="#NilaiHuruf"/>
+  <bobot_perseratus rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</bobot_perseratus>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pasal_51_1">
+  <rdf:type rdf:resource="#Pasal"/>
+  <label_pasal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pasal 51 ayat (1)</label_pasal>
+  <ringkasan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Semester I dan II: beban belajar paling banyak 20 sks.</ringkasan>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pasal_51_2">
+  <rdf:type rdf:resource="#Pasal"/>
+  <label_pasal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pasal 51 ayat (2)</label_pasal>
+  <ringkasan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Semester III dst.: beban belajar menurut IPS semester sebelumnya dan persetujuan dosen wali.</ringkasan>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pasal_70_1">
+  <rdf:type rdf:resource="#Pasal"/>
+  <label_pasal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pasal 70 ayat (1)</label_pasal>
+  <ringkasan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mata kuliah berprasyarat dapat diambil jika nilai prasyarat paling rendah D.</ringkasan>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pasal_74_1">
+  <rdf:type rdf:resource="#Pasal"/>
+  <label_pasal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pasal 74 ayat (1)</label_pasal>
+  <ringkasan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Syarat cuti: sudah 2 semester pertama kecuali hamil/pengobatan; dalam masa studi maksimum.</ringkasan>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pasal_74_2">
+  <rdf:type rdf:resource="#Pasal"/>
+  <label_pasal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pasal 74 ayat (2) a</label_pasal>
+  <ringkasan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cuti Program Sarjana paling lama 4 semester selama studi.</ringkasan>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pasal_74_3">
+  <rdf:type rdf:resource="#Pasal"/>
+  <label_pasal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pasal 74 ayat (3)</label_pasal>
+  <ringkasan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pengajuan paling lambat 4 minggu setelah semester dimulai, kecuali alasan khusus dengan dokumen.</ringkasan>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pasal_74_4">
+  <rdf:type rdf:resource="#Pasal"/>
+  <label_pasal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pasal 74 ayat (4)</label_pasal>
+  <ringkasan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cuti alasan khusus tidak mengurangi hak cuti ayat (2).</ringkasan>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pasal_74_6">
+  <rdf:type rdf:resource="#Pasal"/>
+  <label_pasal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pasal 74 ayat (6)</label_pasal>
+  <ringkasan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Setiap cuti paling lama 2 semester berturut-turut.</ringkasan>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pasal_69_1_b_1">
+  <rdf:type rdf:resource="#Pasal"/>
+  <label_pasal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pasal 69 ayat (1) huruf b angka 1</label_pasal>
+  <ringkasan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Evaluasi pertama tahap sarjana akhir semester X: minimal 100 sks nilai minimal C.</ringkasan>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pasal_75_1_d">
+  <rdf:type rdf:resource="#Pasal"/>
+  <label_pasal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pasal 75 ayat (1) huruf d</label_pasal>
+  <ringkasan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dapat dinyatakan berhenti studi bila tidak memenuhi evaluasi tahap sarjana.</ringkasan>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MK_EF234103">
+  <rdf:type rdf:resource="#MataKuliah"/>
+  <kode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EF234103</kode>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Aljabar Linier</nama>
+  <status_katalog rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023</status_katalog>
+  <sks rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sks>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MK_EF234101">
+  <rdf:type rdf:resource="#MataKuliah"/>
+  <kode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EF234101</kode>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dasar Pemrograman</nama>
+  <status_katalog rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023</status_katalog>
+  <sks rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</sks>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MK_SM234101">
+  <rdf:type rdf:resource="#MataKuliah"/>
+  <kode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SM234101</kode>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Kalkulus 1</nama>
+  <status_katalog rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023</status_katalog>
+  <sks rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sks>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MK_EF234104">
+  <rdf:type rdf:resource="#MataKuliah"/>
+  <kode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EF234104</kode>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sistem Basis Data</nama>
+  <status_katalog rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023</status_katalog>
+  <sks rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</sks>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MK_EF234102">
+  <rdf:type rdf:resource="#MataKuliah"/>
+  <kode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EF234102</kode>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sistem Digital</nama>
+  <status_katalog rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023</status_katalog>
+  <sks rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sks>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MK_SM234201">
+  <rdf:type rdf:resource="#MataKuliah"/>
+  <memiliki_prasyarat rdf:resource="#MK_SM234101"/>
+  <kode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SM234201</kode>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Kalkulus 2</nama>
+  <status_katalog rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023</status_katalog>
+  <sks rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sks>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MK_EF234204">
+  <rdf:type rdf:resource="#MataKuliah"/>
+  <memiliki_prasyarat rdf:resource="#MK_EF234103"/>
+  <kode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EF234204</kode>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Komputasi Numerik</nama>
+  <status_katalog rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023</status_katalog>
+  <sks rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sks>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MK_EF234203">
+  <rdf:type rdf:resource="#MataKuliah"/>
+  <memiliki_prasyarat rdf:resource="#MK_EF234102"/>
+  <kode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EF234203</kode>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Organisasi Komputer</nama>
+  <status_katalog rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023</status_katalog>
+  <sks rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sks>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MK_EE234101">
+  <rdf:type rdf:resource="#MataKuliah"/>
+  <kode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EE234101</kode>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pengantar Teknologi Elektro dan Informatika Cerdas</nama>
+  <status_katalog rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023</status_katalog>
+  <sks rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sks>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MK_EF234202">
+  <rdf:type rdf:resource="#MataKuliah"/>
+  <memiliki_prasyarat rdf:resource="#MK_EF234102"/>
+  <kode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EF234202</kode>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sistem Operasi</nama>
+  <status_katalog rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023</status_katalog>
+  <sks rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</sks>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MK_EF234201">
+  <rdf:type rdf:resource="#MataKuliah"/>
+  <memiliki_prasyarat rdf:resource="#MK_EF234101"/>
+  <kode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EF234201</kode>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Struktur Data</nama>
+  <status_katalog rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023</status_katalog>
+  <sks rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</sks>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MK_EF234303">
+  <rdf:type rdf:resource="#MataKuliah"/>
+  <memiliki_prasyarat rdf:resource="#MK_EF234202"/>
+  <kode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EF234303</kode>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Jaringan Komputer</nama>
+  <status_katalog rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023</status_katalog>
+  <sks rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</sks>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MK_EK234201">
+  <rdf:type rdf:resource="#MataKuliah"/>
+  <memiliki_prasyarat rdf:resource="#MK_EF234201"/>
+  <kode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EK234201</kode>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Konsep Kecerdasan Artifisial</nama>
+  <status_katalog rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023</status_katalog>
+  <sks rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sks>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MK_EF234307">
+  <rdf:type rdf:resource="#MataKuliah"/>
+  <kode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EF234307</kode>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Konsep Pengembangan Perangkat Lunak</nama>
+  <status_katalog rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023</status_katalog>
+  <sks rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sks>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MK_EF234305">
+  <rdf:type rdf:resource="#MataKuliah"/>
+  <memiliki_prasyarat rdf:resource="#MK_SM234201"/>
+  <kode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EF234305</kode>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Matematika Diskrit</nama>
+  <status_katalog rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023</status_katalog>
+  <sks rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sks>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MK_EF234302">
+  <rdf:type rdf:resource="#MataKuliah"/>
+  <memiliki_prasyarat rdf:resource="#MK_EF234201"/>
+  <kode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EF234302</kode>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pemrograman Berorientasi Objek</nama>
+  <status_katalog rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023</status_katalog>
+  <sks rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sks>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MK_EF234301">
+  <rdf:type rdf:resource="#MataKuliah"/>
+  <memiliki_prasyarat rdf:resource="#MK_EF234104"/>
+  <kode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EF234301</kode>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pemrograman Web</nama>
+  <status_katalog rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023</status_katalog>
+  <sks rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sks>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MK_EF234304">
+  <rdf:type rdf:resource="#MataKuliah"/>
+  <memiliki_prasyarat rdf:resource="#MK_SM234201"/>
+  <kode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EF234304</kode>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Teori Graf</nama>
+  <status_katalog rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023</status_katalog>
+  <sks rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sks>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MK_EF234404">
+  <rdf:type rdf:resource="#MataKuliah"/>
+  <memiliki_prasyarat rdf:resource="#MK_EF234104"/>
+  <kode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EF234404</kode>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Manajemen Basis Data</nama>
+  <status_katalog rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023</status_katalog>
+  <sks rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sks>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MK_EF234403">
+  <rdf:type rdf:resource="#MataKuliah"/>
+  <memiliki_prasyarat rdf:resource="#MK_SM234201"/>
+  <kode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EF234403</kode>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Otomata</nama>
+  <status_katalog rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023</status_katalog>
+  <sks rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sks>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MK_EF234406">
+  <rdf:type rdf:resource="#MataKuliah"/>
+  <memiliki_prasyarat rdf:resource="#MK_EK234201"/>
+  <kode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EF234406</kode>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pembelajaran Mesin</nama>
+  <status_katalog rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023</status_katalog>
+  <sks rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sks>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MK_EF234401">
+  <rdf:type rdf:resource="#MataKuliah"/>
+  <memiliki_prasyarat rdf:resource="#MK_EF234303"/>
+  <kode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EF234401</kode>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pemrograman Jaringan</nama>
+  <status_katalog rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023</status_katalog>
+  <sks rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sks>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MK_EF234405">
+  <rdf:type rdf:resource="#MataKuliah"/>
+  <memiliki_prasyarat rdf:resource="#MK_EF234201"/>
+  <kode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EF234405</kode>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Perancangan dan Analisis Algoritma</nama>
+  <status_katalog rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023</status_katalog>
+  <sks rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sks>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MK_ER234301">
+  <rdf:type rdf:resource="#MataKuliah"/>
+  <memiliki_prasyarat rdf:resource="#MK_EF234307"/>
+  <kode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ER234301</kode>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Perancangan Perangkat Lunak</nama>
+  <status_katalog rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023</status_katalog>
+  <sks rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sks>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MK_EF234402">
+  <rdf:type rdf:resource="#MataKuliah"/>
+  <memiliki_prasyarat rdf:resource="#MK_EF234305"/>
+  <kode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EF234402</kode>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Probabilitas dan Statistik</nama>
+  <status_katalog rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023</status_katalog>
+  <sks rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sks>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MK_EF234607">
+  <rdf:type rdf:resource="#MataKuliah"/>
+  <memiliki_prasyarat rdf:resource="#MK_EF234202"/>
+  <memiliki_prasyarat rdf:resource="#MK_EF234203"/>
+  <kode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EF234607</kode>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Keamanan Aplikasi</nama>
+  <status_katalog rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023</status_katalog>
+  <sks rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sks>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M01">
+  <rdf:type rdf:resource="#Mahasiswa"/>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mahasiswa Sintetis 01</nama>
+  <semester_tujuan rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</semester_tujuan>
+  <ips_terakhir_perseratus rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">372</ips_terakhir_perseratus>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M02">
+  <rdf:type rdf:resource="#Mahasiswa"/>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mahasiswa Sintetis 02</nama>
+  <semester_tujuan rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</semester_tujuan>
+  <ips_terakhir_perseratus rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">250</ips_terakhir_perseratus>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M03">
+  <rdf:type rdf:resource="#Mahasiswa"/>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mahasiswa Sintetis 03</nama>
+  <semester_tujuan rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</semester_tujuan>
+  <ips_terakhir_perseratus rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">300</ips_terakhir_perseratus>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M04">
+  <rdf:type rdf:resource="#Mahasiswa"/>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mahasiswa Sintetis 04</nama>
+  <semester_tujuan rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</semester_tujuan>
+  <ips_terakhir_perseratus rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">350</ips_terakhir_perseratus>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M05">
+  <rdf:type rdf:resource="#Mahasiswa"/>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mahasiswa Sintetis 05</nama>
+  <transkrip_lengkap rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</transkrip_lengkap>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M06">
+  <rdf:type rdf:resource="#Mahasiswa"/>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mahasiswa Sintetis 06</nama>
+  <transkrip_lengkap rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</transkrip_lengkap>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M07">
+  <rdf:type rdf:resource="#Mahasiswa"/>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mahasiswa Sintetis 07</nama>
+  <transkrip_lengkap rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</transkrip_lengkap>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M08">
+  <rdf:type rdf:resource="#Mahasiswa"/>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mahasiswa Sintetis 08</nama>
+  <transkrip_lengkap rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</transkrip_lengkap>
+  <semester_ditempuh rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</semester_ditempuh>
+  <cuti_umum_terpakai rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</cuti_umum_terpakai>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M09">
+  <rdf:type rdf:resource="#Mahasiswa"/>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mahasiswa Sintetis 09</nama>
+  <transkrip_lengkap rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</transkrip_lengkap>
+  <semester_ditempuh rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</semester_ditempuh>
+  <cuti_umum_terpakai rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</cuti_umum_terpakai>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M10">
+  <rdf:type rdf:resource="#Mahasiswa"/>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mahasiswa Sintetis 10</nama>
+  <semester_ditempuh rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</semester_ditempuh>
+  <cuti_umum_terpakai rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</cuti_umum_terpakai>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M11">
+  <rdf:type rdf:resource="#Mahasiswa"/>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mahasiswa Sintetis 11</nama>
+  <semester_evaluasi rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</semester_evaluasi>
+  <sks_minimal_c rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</sks_minimal_c>
+  <rekap_lengkap rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</rekap_lengkap>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M12">
+  <rdf:type rdf:resource="#Mahasiswa"/>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mahasiswa Sintetis 12</nama>
+  <semester_evaluasi rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</semester_evaluasi>
+  <sks_minimal_c rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">96</sks_minimal_c>
+  <rekap_lengkap rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</rekap_lengkap>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M13">
+  <rdf:type rdf:resource="#Mahasiswa"/>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mahasiswa Sintetis 13</nama>
+  <semester_tujuan rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</semester_tujuan>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M14">
+  <rdf:type rdf:resource="#Mahasiswa"/>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mahasiswa Sintetis 14</nama>
+  <semester_evaluasi rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</semester_evaluasi>
+  <sks_minimal_c rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">92</sks_minimal_c>
+  <rekap_lengkap rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</rekap_lengkap>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M15">
+  <rdf:type rdf:resource="#Mahasiswa"/>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mahasiswa Sintetis 15</nama>
+  <semester_tujuan rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</semester_tujuan>
+  <ips_terakhir_perseratus rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">180</ips_terakhir_perseratus>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M16">
+  <rdf:type rdf:resource="#Mahasiswa"/>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mahasiswa Sintetis 16</nama>
+  <semester_tujuan rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</semester_tujuan>
+  <ips_terakhir_perseratus rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">249</ips_terakhir_perseratus>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M17">
+  <rdf:type rdf:resource="#Mahasiswa"/>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mahasiswa Sintetis 17</nama>
+  <transkrip_lengkap rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</transkrip_lengkap>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M18">
+  <rdf:type rdf:resource="#Mahasiswa"/>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mahasiswa Sintetis 18</nama>
+  <semester_ditempuh rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</semester_ditempuh>
+  <cuti_umum_terpakai rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</cuti_umum_terpakai>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M19">
+  <rdf:type rdf:resource="#Mahasiswa"/>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mahasiswa Sintetis 19</nama>
+  <semester_ditempuh rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</semester_ditempuh>
+  <cuti_umum_terpakai rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</cuti_umum_terpakai>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M20">
+  <rdf:type rdf:resource="#Mahasiswa"/>
+  <nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mahasiswa Sintetis 20</nama>
+  <semester_ditempuh rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</semester_ditempuh>
+  <cuti_umum_terpakai rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</cuti_umum_terpakai>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PGB_M01_EF234101_S1">
+  <rdf:type rdf:resource="#Pengambilan"/>
+  <pemilik_rekaman rdf:resource="#M01"/>
+  <mata_kuliah_rekaman rdf:resource="#MK_EF234101"/>
+  <bernilai rdf:resource="#Nilai_A"/>
+  <semester_ambil rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</semester_ambil>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PGB_M02_EF234101_S1">
+  <rdf:type rdf:resource="#Pengambilan"/>
+  <pemilik_rekaman rdf:resource="#M02"/>
+  <mata_kuliah_rekaman rdf:resource="#MK_EF234101"/>
+  <bernilai rdf:resource="#Nilai_B"/>
+  <semester_ambil rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</semester_ambil>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PGB_M03_EF234101_S1">
+  <rdf:type rdf:resource="#Pengambilan"/>
+  <pemilik_rekaman rdf:resource="#M03"/>
+  <mata_kuliah_rekaman rdf:resource="#MK_EF234101"/>
+  <bernilai rdf:resource="#Nilai_AB"/>
+  <semester_ambil rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</semester_ambil>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PGB_M04_EF234101_S1">
+  <rdf:type rdf:resource="#Pengambilan"/>
+  <pemilik_rekaman rdf:resource="#M04"/>
+  <mata_kuliah_rekaman rdf:resource="#MK_EF234101"/>
+  <bernilai rdf:resource="#Nilai_A"/>
+  <semester_ambil rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</semester_ambil>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PGB_M05_EF234101_S1">
+  <rdf:type rdf:resource="#Pengambilan"/>
+  <pemilik_rekaman rdf:resource="#M05"/>
+  <mata_kuliah_rekaman rdf:resource="#MK_EF234101"/>
+  <bernilai rdf:resource="#Nilai_E"/>
+  <semester_ambil rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</semester_ambil>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PGB_M05_EF234101_S2">
+  <rdf:type rdf:resource="#Pengambilan"/>
+  <pemilik_rekaman rdf:resource="#M05"/>
+  <mata_kuliah_rekaman rdf:resource="#MK_EF234101"/>
+  <bernilai rdf:resource="#Nilai_D"/>
+  <semester_ambil rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</semester_ambil>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PGB_M06_EF234101_S1">
+  <rdf:type rdf:resource="#Pengambilan"/>
+  <pemilik_rekaman rdf:resource="#M06"/>
+  <mata_kuliah_rekaman rdf:resource="#MK_EF234101"/>
+  <bernilai rdf:resource="#Nilai_E"/>
+  <semester_ambil rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</semester_ambil>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PGB_M08_EF234101_S1">
+  <rdf:type rdf:resource="#Pengambilan"/>
+  <pemilik_rekaman rdf:resource="#M08"/>
+  <mata_kuliah_rekaman rdf:resource="#MK_EF234101"/>
+  <bernilai rdf:resource="#Nilai_BC"/>
+  <semester_ambil rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</semester_ambil>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PGB_M08_EF234201_S2">
+  <rdf:type rdf:resource="#Pengambilan"/>
+  <pemilik_rekaman rdf:resource="#M08"/>
+  <mata_kuliah_rekaman rdf:resource="#MK_EF234201"/>
+  <bernilai rdf:resource="#Nilai_B"/>
+  <semester_ambil rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</semester_ambil>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PGB_M08_EF234202_S2">
+  <rdf:type rdf:resource="#Pengambilan"/>
+  <pemilik_rekaman rdf:resource="#M08"/>
+  <mata_kuliah_rekaman rdf:resource="#MK_EF234202"/>
+  <bernilai rdf:resource="#Nilai_B"/>
+  <semester_ambil rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</semester_ambil>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PGB_M08_EF234203_S2">
+  <rdf:type rdf:resource="#Pengambilan"/>
+  <pemilik_rekaman rdf:resource="#M08"/>
+  <mata_kuliah_rekaman rdf:resource="#MK_EF234203"/>
+  <bernilai rdf:resource="#Nilai_C"/>
+  <semester_ambil rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</semester_ambil>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PGB_M09_EF234202_S2">
+  <rdf:type rdf:resource="#Pengambilan"/>
+  <pemilik_rekaman rdf:resource="#M09"/>
+  <mata_kuliah_rekaman rdf:resource="#MK_EF234202"/>
+  <bernilai rdf:resource="#Nilai_B"/>
+  <semester_ambil rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</semester_ambil>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PGB_M12_EF234101_S1">
+  <rdf:type rdf:resource="#Pengambilan"/>
+  <pemilik_rekaman rdf:resource="#M12"/>
+  <mata_kuliah_rekaman rdf:resource="#MK_EF234101"/>
+  <bernilai rdf:resource="#Nilai_C"/>
+  <semester_ambil rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</semester_ambil>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CUTI01">
+  <rdf:type rdf:resource="#PengajuanCuti"/>
+  <diajukan_oleh rdf:resource="#M08"/>
+  <jalur rdf:datatype="http://www.w3.org/2001/XMLSchema#string">umum</jalur>
+  <durasi rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</durasi>
+  <tenggat_ok rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</tenggat_ok>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CUTI02">
+  <rdf:type rdf:resource="#PengajuanCuti"/>
+  <diajukan_oleh rdf:resource="#M09"/>
+  <jalur rdf:datatype="http://www.w3.org/2001/XMLSchema#string">umum</jalur>
+  <durasi rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</durasi>
+  <tenggat_ok rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</tenggat_ok>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CUTI03">
+  <rdf:type rdf:resource="#PengajuanCuti"/>
+  <diajukan_oleh rdf:resource="#M10"/>
+  <jalur rdf:datatype="http://www.w3.org/2001/XMLSchema#string">khusus</jalur>
+  <durasi rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</durasi>
+  <dokumen_ada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</dokumen_ada>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CUTI04">
+  <rdf:type rdf:resource="#PengajuanCuti"/>
+  <diajukan_oleh rdf:resource="#M18"/>
+  <jalur rdf:datatype="http://www.w3.org/2001/XMLSchema#string">umum</jalur>
+  <durasi rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</durasi>
+  <tenggat_ok rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</tenggat_ok>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CUTI05">
+  <rdf:type rdf:resource="#PengajuanCuti"/>
+  <diajukan_oleh rdf:resource="#M19"/>
+  <jalur rdf:datatype="http://www.w3.org/2001/XMLSchema#string">umum</jalur>
+  <durasi rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</durasi>
+  <tenggat_ok rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</tenggat_ok>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CUTI06">
+  <rdf:type rdf:resource="#PengajuanCuti"/>
+  <diajukan_oleh rdf:resource="#M20"/>
+  <jalur rdf:datatype="http://www.w3.org/2001/XMLSchema#string">khusus</jalur>
+  <durasi rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</durasi>
+  <dokumen_ada rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</dokumen_ada>
+</owl:NamedIndividual>
+
+<swrl:Variable rdf:about="urn:swrl#x"/>
+
+<swrl:Variable rdf:about="urn:swrl#s"/>
+
+<swrl:Variable rdf:about="urn:swrl#i"/>
+
+<swrl:Variable rdf:about="urn:swrl#r"/>
+
+<swrl:Variable rdf:about="urn:swrl#n"/>
+
+<swrl:Variable rdf:about="urn:swrl#b"/>
+
+<swrl:Variable rdf:about="urn:swrl#k"/>
+
+<swrl:Variable rdf:about="urn:swrl#d"/>
+
+<swrl:Variable rdf:about="urn:swrl#u"/>
+
+<swrl:Variable rdf:about="urn:swrl#t"/>
+
+<swrl:Variable rdf:about="urn:swrl#c"/>
+
+<swrl:Variable rdf:about="urn:swrl#e"/>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#PeriksaBerhentiStudi"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#merujuk_evaluasi"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:resource="urn:swrl#e"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:ClassAtom>
+                  <swrl:classPredicate rdf:resource="#Memenuhi"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#e"/>
+                </swrl:ClassAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#TidakMemenuhi"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#aturan_terpicu"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R75_2</swrl:argument2>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#dasar_hukum"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                  <swrl:argument2 rdf:resource="#Pasal_75_1_d"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:IndividualPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#dasar_hukum"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                      <swrl:argument2 rdf:resource="#Pasal_69_1_b_1"/>
+                    </swrl:IndividualPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#PeriksaBerhentiStudi"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#merujuk_evaluasi"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:resource="urn:swrl#e"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:ClassAtom>
+                  <swrl:classPredicate rdf:resource="#TidakMemenuhi"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#e"/>
+                </swrl:ClassAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Memenuhi"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#aturan_terpicu"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R75_1</swrl:argument2>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#dasar_hukum"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                  <swrl:argument2 rdf:resource="#Pasal_75_1_d"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:IndividualPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#dasar_hukum"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                      <swrl:argument2 rdf:resource="#Pasal_69_1_b_1"/>
+                    </swrl:IndividualPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#PeriksaEvaluasiSarjana"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#semester_evaluasi"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:resource="urn:swrl#s"/>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:BuiltinAtom>
+                  <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThanOrEqual"/>
+                  <swrl:arguments>
+                    <rdf:Description>
+                      <rdf:first rdf:resource="urn:swrl#s"/>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                          <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</rdf:first>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </swrl:arguments>
+                </swrl:BuiltinAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:DatavaluedPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#sks_minimal_c"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                      <swrl:argument2 rdf:resource="urn:swrl#c"/>
+                    </swrl:DatavaluedPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first>
+                        <swrl:BuiltinAtom>
+                          <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#lessThan"/>
+                          <swrl:arguments>
+                            <rdf:Description>
+                              <rdf:first rdf:resource="urn:swrl#c"/>
+                              <rdf:rest>
+                                <rdf:Description>
+                                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                  <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</rdf:first>
+                                </rdf:Description>
+                              </rdf:rest>
+                            </rdf:Description>
+                          </swrl:arguments>
+                        </swrl:BuiltinAtom>
+                      </rdf:first>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:first>
+                            <swrl:DatavaluedPropertyAtom>
+                              <swrl:propertyPredicate rdf:resource="#rekap_lengkap"/>
+                              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                              <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl:argument2>
+                            </swrl:DatavaluedPropertyAtom>
+                          </rdf:first>
+                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#TidakMemenuhi"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#aturan_terpicu"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R69_2</swrl:argument2>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#dasar_hukum"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                  <swrl:argument2 rdf:resource="#Pasal_69_1_b_1"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#PeriksaEvaluasiSarjana"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#semester_evaluasi"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:resource="urn:swrl#s"/>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:BuiltinAtom>
+                  <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThanOrEqual"/>
+                  <swrl:arguments>
+                    <rdf:Description>
+                      <rdf:first rdf:resource="urn:swrl#s"/>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                          <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</rdf:first>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </swrl:arguments>
+                </swrl:BuiltinAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:DatavaluedPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#sks_minimal_c"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                      <swrl:argument2 rdf:resource="urn:swrl#c"/>
+                    </swrl:DatavaluedPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first>
+                        <swrl:BuiltinAtom>
+                          <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThanOrEqual"/>
+                          <swrl:arguments>
+                            <rdf:Description>
+                              <rdf:first rdf:resource="urn:swrl#c"/>
+                              <rdf:rest>
+                                <rdf:Description>
+                                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                  <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</rdf:first>
+                                </rdf:Description>
+                              </rdf:rest>
+                            </rdf:Description>
+                          </swrl:arguments>
+                        </swrl:BuiltinAtom>
+                      </rdf:first>
+                      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Memenuhi"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#aturan_terpicu"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R69_1</swrl:argument2>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#dasar_hukum"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                  <swrl:argument2 rdf:resource="#Pasal_69_1_b_1"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#PeriksaCutiKhusus"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#durasi"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:resource="urn:swrl#d"/>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:BuiltinAtom>
+                  <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThan"/>
+                  <swrl:arguments>
+                    <rdf:Description>
+                      <rdf:first rdf:resource="urn:swrl#d"/>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                          <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</rdf:first>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </swrl:arguments>
+                </swrl:BuiltinAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#TidakMemenuhi"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#aturan_terpicu"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R74_K3</swrl:argument2>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#dasar_hukum"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                  <swrl:argument2 rdf:resource="#Pasal_74_6"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#PeriksaCutiKhusus"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#dokumen_ada"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</swrl:argument2>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#TidakMemenuhi"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#aturan_terpicu"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R74_K2</swrl:argument2>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#dasar_hukum"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                  <swrl:argument2 rdf:resource="#Pasal_74_3"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#PeriksaCutiKhusus"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#dokumen_ada"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl:argument2>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:DatavaluedPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#durasi"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                  <swrl:argument2 rdf:resource="urn:swrl#d"/>
+                </swrl:DatavaluedPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:BuiltinAtom>
+                      <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#lessThanOrEqual"/>
+                      <swrl:arguments>
+                        <rdf:Description>
+                          <rdf:first rdf:resource="urn:swrl#d"/>
+                          <rdf:rest>
+                            <rdf:Description>
+                              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                              <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</rdf:first>
+                            </rdf:Description>
+                          </rdf:rest>
+                        </rdf:Description>
+                      </swrl:arguments>
+                    </swrl:BuiltinAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first>
+                        <swrl:DatavaluedPropertyAtom>
+                          <swrl:propertyPredicate rdf:resource="#cuti_umum_terpakai"/>
+                          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                          <swrl:argument2 rdf:resource="urn:swrl#u"/>
+                        </swrl:DatavaluedPropertyAtom>
+                      </rdf:first>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:first>
+                            <swrl:BuiltinAtom>
+                              <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#subtract"/>
+                              <swrl:arguments>
+                                <rdf:Description>
+                                  <rdf:first rdf:resource="urn:swrl#s"/>
+                                  <rdf:rest>
+                                    <rdf:Description>
+                                      <rdf:rest>
+                                        <rdf:Description>
+                                          <rdf:first rdf:resource="urn:swrl#u"/>
+                                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                        </rdf:Description>
+                                      </rdf:rest>
+                                      <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</rdf:first>
+                                    </rdf:Description>
+                                  </rdf:rest>
+                                </rdf:Description>
+                              </swrl:arguments>
+                            </swrl:BuiltinAtom>
+                          </rdf:first>
+                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Memenuhi"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#sisa_cuti"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:resource="urn:swrl#s"/>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:DatavaluedPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#aturan_terpicu"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                  <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R74_K1</swrl:argument2>
+                </swrl:DatavaluedPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:IndividualPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#dasar_hukum"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                      <swrl:argument2 rdf:resource="#Pasal_74_1"/>
+                    </swrl:IndividualPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first>
+                        <swrl:IndividualPropertyAtom>
+                          <swrl:propertyPredicate rdf:resource="#dasar_hukum"/>
+                          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                          <swrl:argument2 rdf:resource="#Pasal_74_4"/>
+                        </swrl:IndividualPropertyAtom>
+                      </rdf:first>
+                      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#PeriksaCutiUmum"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#semester_ditempuh"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:resource="urn:swrl#k"/>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:BuiltinAtom>
+                  <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThanOrEqual"/>
+                  <swrl:arguments>
+                    <rdf:Description>
+                      <rdf:first rdf:resource="urn:swrl#k"/>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                          <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">14</rdf:first>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </swrl:arguments>
+                </swrl:BuiltinAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#TidakMemenuhi"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#aturan_terpicu"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R74_U6</swrl:argument2>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#dasar_hukum"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                  <swrl:argument2 rdf:resource="#Pasal_74_1"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#PeriksaCutiUmum"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#tenggat_ok"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</swrl:argument2>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#TidakMemenuhi"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#aturan_terpicu"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R74_U5</swrl:argument2>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#dasar_hukum"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                  <swrl:argument2 rdf:resource="#Pasal_74_3"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#PeriksaCutiUmum"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#durasi"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:resource="urn:swrl#d"/>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:DatavaluedPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#cuti_umum_terpakai"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                  <swrl:argument2 rdf:resource="urn:swrl#u"/>
+                </swrl:DatavaluedPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:BuiltinAtom>
+                      <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#add"/>
+                      <swrl:arguments>
+                        <rdf:Description>
+                          <rdf:first rdf:resource="urn:swrl#t"/>
+                          <rdf:rest>
+                            <rdf:Description>
+                              <rdf:first rdf:resource="urn:swrl#u"/>
+                              <rdf:rest>
+                                <rdf:Description>
+                                  <rdf:first rdf:resource="urn:swrl#d"/>
+                                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                </rdf:Description>
+                              </rdf:rest>
+                            </rdf:Description>
+                          </rdf:rest>
+                        </rdf:Description>
+                      </swrl:arguments>
+                    </swrl:BuiltinAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first>
+                        <swrl:BuiltinAtom>
+                          <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThan"/>
+                          <swrl:arguments>
+                            <rdf:Description>
+                              <rdf:first rdf:resource="urn:swrl#t"/>
+                              <rdf:rest>
+                                <rdf:Description>
+                                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                  <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</rdf:first>
+                                </rdf:Description>
+                              </rdf:rest>
+                            </rdf:Description>
+                          </swrl:arguments>
+                        </swrl:BuiltinAtom>
+                      </rdf:first>
+                      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#TidakMemenuhi"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#aturan_terpicu"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R74_U4</swrl:argument2>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#dasar_hukum"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                  <swrl:argument2 rdf:resource="#Pasal_74_2"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#PeriksaCutiUmum"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#durasi"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:resource="urn:swrl#d"/>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:BuiltinAtom>
+                  <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThan"/>
+                  <swrl:arguments>
+                    <rdf:Description>
+                      <rdf:first rdf:resource="urn:swrl#d"/>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                          <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</rdf:first>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </swrl:arguments>
+                </swrl:BuiltinAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#TidakMemenuhi"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#aturan_terpicu"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R74_U3</swrl:argument2>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#dasar_hukum"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                  <swrl:argument2 rdf:resource="#Pasal_74_6"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#PeriksaCutiUmum"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#semester_ditempuh"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:resource="urn:swrl#k"/>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:BuiltinAtom>
+                  <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#lessThan"/>
+                  <swrl:arguments>
+                    <rdf:Description>
+                      <rdf:first rdf:resource="urn:swrl#k"/>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                          <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</rdf:first>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </swrl:arguments>
+                </swrl:BuiltinAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#TidakMemenuhi"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#aturan_terpicu"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R74_U2</swrl:argument2>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#dasar_hukum"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                  <swrl:argument2 rdf:resource="#Pasal_74_1"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#PeriksaCutiUmum"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#semester_ditempuh"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:resource="urn:swrl#k"/>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:BuiltinAtom>
+                  <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThanOrEqual"/>
+                  <swrl:arguments>
+                    <rdf:Description>
+                      <rdf:first rdf:resource="urn:swrl#k"/>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                          <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</rdf:first>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </swrl:arguments>
+                </swrl:BuiltinAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:BuiltinAtom>
+                      <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#lessThan"/>
+                      <swrl:arguments>
+                        <rdf:Description>
+                          <rdf:first rdf:resource="urn:swrl#k"/>
+                          <rdf:rest>
+                            <rdf:Description>
+                              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                              <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">14</rdf:first>
+                            </rdf:Description>
+                          </rdf:rest>
+                        </rdf:Description>
+                      </swrl:arguments>
+                    </swrl:BuiltinAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first>
+                        <swrl:DatavaluedPropertyAtom>
+                          <swrl:propertyPredicate rdf:resource="#durasi"/>
+                          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                          <swrl:argument2 rdf:resource="urn:swrl#d"/>
+                        </swrl:DatavaluedPropertyAtom>
+                      </rdf:first>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:first>
+                            <swrl:BuiltinAtom>
+                              <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#lessThanOrEqual"/>
+                              <swrl:arguments>
+                                <rdf:Description>
+                                  <rdf:first rdf:resource="urn:swrl#d"/>
+                                  <rdf:rest>
+                                    <rdf:Description>
+                                      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                      <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</rdf:first>
+                                    </rdf:Description>
+                                  </rdf:rest>
+                                </rdf:Description>
+                              </swrl:arguments>
+                            </swrl:BuiltinAtom>
+                          </rdf:first>
+                          <rdf:rest>
+                            <rdf:Description>
+                              <rdf:first>
+                                <swrl:DatavaluedPropertyAtom>
+                                  <swrl:propertyPredicate rdf:resource="#cuti_umum_terpakai"/>
+                                  <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                                  <swrl:argument2 rdf:resource="urn:swrl#u"/>
+                                </swrl:DatavaluedPropertyAtom>
+                              </rdf:first>
+                              <rdf:rest>
+                                <rdf:Description>
+                                  <rdf:first>
+                                    <swrl:BuiltinAtom>
+                                      <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#add"/>
+                                      <swrl:arguments>
+                                        <rdf:Description>
+                                          <rdf:first rdf:resource="urn:swrl#t"/>
+                                          <rdf:rest>
+                                            <rdf:Description>
+                                              <rdf:first rdf:resource="urn:swrl#u"/>
+                                              <rdf:rest>
+                                                <rdf:Description>
+                                                  <rdf:first rdf:resource="urn:swrl#d"/>
+                                                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                                </rdf:Description>
+                                              </rdf:rest>
+                                            </rdf:Description>
+                                          </rdf:rest>
+                                        </rdf:Description>
+                                      </swrl:arguments>
+                                    </swrl:BuiltinAtom>
+                                  </rdf:first>
+                                  <rdf:rest>
+                                    <rdf:Description>
+                                      <rdf:first>
+                                        <swrl:BuiltinAtom>
+                                          <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#lessThanOrEqual"/>
+                                          <swrl:arguments>
+                                            <rdf:Description>
+                                              <rdf:first rdf:resource="urn:swrl#t"/>
+                                              <rdf:rest>
+                                                <rdf:Description>
+                                                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                                  <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</rdf:first>
+                                                </rdf:Description>
+                                              </rdf:rest>
+                                            </rdf:Description>
+                                          </swrl:arguments>
+                                        </swrl:BuiltinAtom>
+                                      </rdf:first>
+                                      <rdf:rest>
+                                        <rdf:Description>
+                                          <rdf:first>
+                                            <swrl:DatavaluedPropertyAtom>
+                                              <swrl:propertyPredicate rdf:resource="#tenggat_ok"/>
+                                              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                                              <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl:argument2>
+                                            </swrl:DatavaluedPropertyAtom>
+                                          </rdf:first>
+                                          <rdf:rest>
+                                            <rdf:Description>
+                                              <rdf:first>
+                                                <swrl:BuiltinAtom>
+                                                  <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#subtract"/>
+                                                  <swrl:arguments>
+                                                    <rdf:Description>
+                                                      <rdf:first rdf:resource="urn:swrl#s"/>
+                                                      <rdf:rest>
+                                                        <rdf:Description>
+                                                          <rdf:rest>
+                                                            <rdf:Description>
+                                                              <rdf:first rdf:resource="urn:swrl#t"/>
+                                                              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                                            </rdf:Description>
+                                                          </rdf:rest>
+                                                          <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</rdf:first>
+                                                        </rdf:Description>
+                                                      </rdf:rest>
+                                                    </rdf:Description>
+                                                  </swrl:arguments>
+                                                </swrl:BuiltinAtom>
+                                              </rdf:first>
+                                              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                            </rdf:Description>
+                                          </rdf:rest>
+                                        </rdf:Description>
+                                      </rdf:rest>
+                                    </rdf:Description>
+                                  </rdf:rest>
+                                </rdf:Description>
+                              </rdf:rest>
+                            </rdf:Description>
+                          </rdf:rest>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Memenuhi"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#sisa_cuti"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:resource="urn:swrl#s"/>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:DatavaluedPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#aturan_terpicu"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                  <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R74_U1</swrl:argument2>
+                </swrl:DatavaluedPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:IndividualPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#dasar_hukum"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                      <swrl:argument2 rdf:resource="#Pasal_74_1"/>
+                    </swrl:IndividualPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first>
+                        <swrl:IndividualPropertyAtom>
+                          <swrl:propertyPredicate rdf:resource="#dasar_hukum"/>
+                          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                          <swrl:argument2 rdf:resource="#Pasal_74_2"/>
+                        </swrl:IndividualPropertyAtom>
+                      </rdf:first>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:first>
+                            <swrl:IndividualPropertyAtom>
+                              <swrl:propertyPredicate rdf:resource="#dasar_hukum"/>
+                              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                              <swrl:argument2 rdf:resource="#Pasal_74_3"/>
+                            </swrl:IndividualPropertyAtom>
+                          </rdf:first>
+                          <rdf:rest>
+                            <rdf:Description>
+                              <rdf:first>
+                                <swrl:IndividualPropertyAtom>
+                                  <swrl:propertyPredicate rdf:resource="#dasar_hukum"/>
+                                  <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                                  <swrl:argument2 rdf:resource="#Pasal_74_6"/>
+                                </swrl:IndividualPropertyAtom>
+                              </rdf:first>
+                              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                            </rdf:Description>
+                          </rdf:rest>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#PeriksaItemPrasyarat"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#bukti_belum_diambil"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl:argument2>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#TidakMemenuhi"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#aturan_terpicu"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R70_C</swrl:argument2>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#dasar_hukum"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                  <swrl:argument2 rdf:resource="#Pasal_70_1"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#PeriksaItemPrasyarat"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#memakai_rekaman"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:resource="urn:swrl#r"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#bernilai"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#r"/>
+                  <swrl:argument2 rdf:resource="urn:swrl#n"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:DatavaluedPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#bobot_perseratus"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#n"/>
+                      <swrl:argument2 rdf:resource="urn:swrl#b"/>
+                    </swrl:DatavaluedPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first>
+                        <swrl:BuiltinAtom>
+                          <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#lessThan"/>
+                          <swrl:arguments>
+                            <rdf:Description>
+                              <rdf:first rdf:resource="urn:swrl#b"/>
+                              <rdf:rest>
+                                <rdf:Description>
+                                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                  <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</rdf:first>
+                                </rdf:Description>
+                              </rdf:rest>
+                            </rdf:Description>
+                          </swrl:arguments>
+                        </swrl:BuiltinAtom>
+                      </rdf:first>
+                      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#TidakMemenuhi"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#aturan_terpicu"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R70_B</swrl:argument2>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#dasar_hukum"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                  <swrl:argument2 rdf:resource="#Pasal_70_1"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#PeriksaItemPrasyarat"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#memakai_rekaman"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:resource="urn:swrl#r"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#bernilai"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#r"/>
+                  <swrl:argument2 rdf:resource="urn:swrl#n"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:DatavaluedPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#bobot_perseratus"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#n"/>
+                      <swrl:argument2 rdf:resource="urn:swrl#b"/>
+                    </swrl:DatavaluedPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first>
+                        <swrl:BuiltinAtom>
+                          <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThanOrEqual"/>
+                          <swrl:arguments>
+                            <rdf:Description>
+                              <rdf:first rdf:resource="urn:swrl#b"/>
+                              <rdf:rest>
+                                <rdf:Description>
+                                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                  <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</rdf:first>
+                                </rdf:Description>
+                              </rdf:rest>
+                            </rdf:Description>
+                          </swrl:arguments>
+                        </swrl:BuiltinAtom>
+                      </rdf:first>
+                      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Memenuhi"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#aturan_terpicu"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R70_A</swrl:argument2>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#dasar_hukum"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                  <swrl:argument2 rdf:resource="#Pasal_70_1"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#PeriksaBeban"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#semester_tujuan"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:resource="urn:swrl#s"/>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:BuiltinAtom>
+                  <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThanOrEqual"/>
+                  <swrl:arguments>
+                    <rdf:Description>
+                      <rdf:first rdf:resource="urn:swrl#s"/>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                          <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</rdf:first>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </swrl:arguments>
+                </swrl:BuiltinAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:DatavaluedPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#ips_perseratus"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                      <swrl:argument2 rdf:resource="urn:swrl#i"/>
+                    </swrl:DatavaluedPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first>
+                        <swrl:BuiltinAtom>
+                          <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThanOrEqual"/>
+                          <swrl:arguments>
+                            <rdf:Description>
+                              <rdf:first rdf:resource="urn:swrl#i"/>
+                              <rdf:rest>
+                                <rdf:Description>
+                                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                  <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">350</rdf:first>
+                                </rdf:Description>
+                              </rdf:rest>
+                            </rdf:Description>
+                          </swrl:arguments>
+                        </swrl:BuiltinAtom>
+                      </rdf:first>
+                      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:DatavaluedPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#maks_sks"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</swrl:argument2>
+        </swrl:DatavaluedPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#aturan_terpicu"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R51_24</swrl:argument2>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#dasar_hukum"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                  <swrl:argument2 rdf:resource="#Pasal_51_2"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#PeriksaBeban"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#semester_tujuan"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:resource="urn:swrl#s"/>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:BuiltinAtom>
+                  <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThanOrEqual"/>
+                  <swrl:arguments>
+                    <rdf:Description>
+                      <rdf:first rdf:resource="urn:swrl#s"/>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                          <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</rdf:first>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </swrl:arguments>
+                </swrl:BuiltinAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:DatavaluedPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#ips_perseratus"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                      <swrl:argument2 rdf:resource="urn:swrl#i"/>
+                    </swrl:DatavaluedPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first>
+                        <swrl:BuiltinAtom>
+                          <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThanOrEqual"/>
+                          <swrl:arguments>
+                            <rdf:Description>
+                              <rdf:first rdf:resource="urn:swrl#i"/>
+                              <rdf:rest>
+                                <rdf:Description>
+                                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                  <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">300</rdf:first>
+                                </rdf:Description>
+                              </rdf:rest>
+                            </rdf:Description>
+                          </swrl:arguments>
+                        </swrl:BuiltinAtom>
+                      </rdf:first>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:first>
+                            <swrl:BuiltinAtom>
+                              <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#lessThan"/>
+                              <swrl:arguments>
+                                <rdf:Description>
+                                  <rdf:first rdf:resource="urn:swrl#i"/>
+                                  <rdf:rest>
+                                    <rdf:Description>
+                                      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                      <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">350</rdf:first>
+                                    </rdf:Description>
+                                  </rdf:rest>
+                                </rdf:Description>
+                              </swrl:arguments>
+                            </swrl:BuiltinAtom>
+                          </rdf:first>
+                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:DatavaluedPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#maks_sks"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">22</swrl:argument2>
+        </swrl:DatavaluedPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#aturan_terpicu"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R51_22</swrl:argument2>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#dasar_hukum"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                  <swrl:argument2 rdf:resource="#Pasal_51_2"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#PeriksaBeban"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#semester_tujuan"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:resource="urn:swrl#s"/>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:BuiltinAtom>
+                  <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThanOrEqual"/>
+                  <swrl:arguments>
+                    <rdf:Description>
+                      <rdf:first rdf:resource="urn:swrl#s"/>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                          <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</rdf:first>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </swrl:arguments>
+                </swrl:BuiltinAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:DatavaluedPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#ips_perseratus"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                      <swrl:argument2 rdf:resource="urn:swrl#i"/>
+                    </swrl:DatavaluedPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first>
+                        <swrl:BuiltinAtom>
+                          <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThanOrEqual"/>
+                          <swrl:arguments>
+                            <rdf:Description>
+                              <rdf:first rdf:resource="urn:swrl#i"/>
+                              <rdf:rest>
+                                <rdf:Description>
+                                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                  <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">250</rdf:first>
+                                </rdf:Description>
+                              </rdf:rest>
+                            </rdf:Description>
+                          </swrl:arguments>
+                        </swrl:BuiltinAtom>
+                      </rdf:first>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:first>
+                            <swrl:BuiltinAtom>
+                              <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#lessThan"/>
+                              <swrl:arguments>
+                                <rdf:Description>
+                                  <rdf:first rdf:resource="urn:swrl#i"/>
+                                  <rdf:rest>
+                                    <rdf:Description>
+                                      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                      <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">300</rdf:first>
+                                    </rdf:Description>
+                                  </rdf:rest>
+                                </rdf:Description>
+                              </swrl:arguments>
+                            </swrl:BuiltinAtom>
+                          </rdf:first>
+                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:DatavaluedPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#maks_sks"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</swrl:argument2>
+        </swrl:DatavaluedPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#aturan_terpicu"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R51_20</swrl:argument2>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#dasar_hukum"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                  <swrl:argument2 rdf:resource="#Pasal_51_2"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#PeriksaBeban"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#semester_tujuan"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:resource="urn:swrl#s"/>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:BuiltinAtom>
+                  <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThanOrEqual"/>
+                  <swrl:arguments>
+                    <rdf:Description>
+                      <rdf:first rdf:resource="urn:swrl#s"/>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                          <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</rdf:first>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </swrl:arguments>
+                </swrl:BuiltinAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:DatavaluedPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#ips_perseratus"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                      <swrl:argument2 rdf:resource="urn:swrl#i"/>
+                    </swrl:DatavaluedPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first>
+                        <swrl:BuiltinAtom>
+                          <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#lessThan"/>
+                          <swrl:arguments>
+                            <rdf:Description>
+                              <rdf:first rdf:resource="urn:swrl#i"/>
+                              <rdf:rest>
+                                <rdf:Description>
+                                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                  <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">250</rdf:first>
+                                </rdf:Description>
+                              </rdf:rest>
+                            </rdf:Description>
+                          </swrl:arguments>
+                        </swrl:BuiltinAtom>
+                      </rdf:first>
+                      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:DatavaluedPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#maks_sks"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">18</swrl:argument2>
+        </swrl:DatavaluedPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#aturan_terpicu"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R51_18</swrl:argument2>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#dasar_hukum"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                  <swrl:argument2 rdf:resource="#Pasal_51_2"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#PeriksaBeban"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#semester_tujuan"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:resource="urn:swrl#s"/>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:BuiltinAtom>
+                  <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#lessThanOrEqual"/>
+                  <swrl:arguments>
+                    <rdf:Description>
+                      <rdf:first rdf:resource="urn:swrl#s"/>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                          <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</rdf:first>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </swrl:arguments>
+                </swrl:BuiltinAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:DatavaluedPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#maks_sks"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</swrl:argument2>
+        </swrl:DatavaluedPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#aturan_terpicu"/>
+              <swrl:argument1 rdf:resource="urn:swrl#x"/>
+              <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R51_12</swrl:argument2>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#dasar_hukum"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                  <swrl:argument2 rdf:resource="#Pasal_51_1"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Memenuhi"/>
+    <rdf:Description rdf:about="#TidakMemenuhi"/>
+    <rdf:Description rdf:about="#DataBelumTersedia"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+
+</rdf:RDF>

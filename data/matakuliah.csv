@@ -1,0 +1,27 @@
+kode,nama,sks,semester,prasyarat,status_katalog
+EF234103,Aljabar Linier,3,1,,dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023
+EF234101,Dasar Pemrograman,4,1,,dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023
+SM234101,Kalkulus 1,3,1,,dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023
+EF234104,Sistem Basis Data,4,1,,dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023
+EF234102,Sistem Digital,3,1,,dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023
+SM234201,Kalkulus 2,3,2,SM234101,dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023
+EF234204,Komputasi Numerik,3,2,EF234103,dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023
+EF234203,Organisasi Komputer,3,2,EF234102,dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023
+EE234101,Pengantar Teknologi Elektro dan Informatika Cerdas,2,2,,dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023
+EF234202,Sistem Operasi,4,2,EF234102,dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023
+EF234201,Struktur Data,4,2,EF234101,dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023
+EF234303,Jaringan Komputer,4,3,EF234202,dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023
+EK234201,Konsep Kecerdasan Artifisial,3,3,EF234201,dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023
+EF234307,Konsep Pengembangan Perangkat Lunak,2,3,,dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023
+EF234305,Matematika Diskrit,3,3,SM234201,dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023
+EF234302,Pemrograman Berorientasi Objek,3,3,EF234201,dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023
+EF234301,Pemrograman Web,3,3,EF234104,dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023
+EF234304,Teori Graf,3,3,SM234201,dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023
+EF234404,Manajemen Basis Data,3,4,EF234104,dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023
+EF234403,Otomata,2,4,SM234201,dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023
+EF234406,Pembelajaran Mesin,3,4,EK234201,dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023
+EF234401,Pemrograman Jaringan,3,4,EF234303,dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023
+EF234405,Perancangan dan Analisis Algoritma,3,4,EF234201,dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023
+ER234301,Perancangan Perangkat Lunak,3,4,EF234307,dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023
+EF234402,Probabilitas dan Statistik,3,4,EF234305,dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023
+EF234607,Keamanan Aplikasi,3,6,EF234202;EF234203,dari data proyek sebelumnya (situs akademik ITS); belum dicek ke dokumen Kurikulum 2023

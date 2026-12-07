@@ -1,0 +1,7 @@
+id_pengajuan,id_mhs,jalur,durasi,dokumen_ada,tenggat_ok
+CUTI01,M08,umum,1,,ya
+CUTI02,M09,umum,2,,ya
+CUTI03,M10,khusus,1,ya,
+CUTI04,M18,umum,1,,ya
+CUTI05,M19,umum,1,,tidak
+CUTI06,M20,khusus,1,tidak,
